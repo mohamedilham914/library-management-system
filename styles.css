@@ -1,0 +1,1540 @@
+/* 
+   CSS Reset and Base Styles
+   This section provides a clean foundation by resetting default browser styles
+   and establishing consistent base styles across all elements.
+*/
+* {
+    margin: 0; /* Remove default margins */
+    padding: 0; /* Remove default padding */
+    box-sizing: border-box; /* Include padding and border in element width/height */
+}
+
+/* 
+   CSS Custom Properties (Variables)
+   These variables define the color scheme, spacing, and other design tokens
+   that can be easily modified to change the entire site's appearance.
+*/
+:root {
+    /* Light theme colors */
+    --primary-color: #3b82f6; /* Main brand color (blue) */
+    --primary-hover: #2563eb; /* Darker blue for hover states */
+    --secondary-color: #64748b; /* Secondary gray color */
+    --success-color: #10b981; /* Green for success states */
+    --warning-color: #f59e0b; /* Orange for warning states */
+    --error-color: #ef4444; /* Red for error states */
+    
+    /* Background colors */
+    --bg-primary: #ffffff; /* Main background (white) */
+    --bg-secondary: #f8fafc; /* Secondary background (light gray) */
+    --bg-tertiary: #f1f5f9; /* Tertiary background (lighter gray) */
+    
+    /* Text colors */
+    --text-primary: #1e293b; /* Main text color (dark gray) */
+    --text-secondary: #64748b; /* Secondary text color (medium gray) */
+    --text-muted: #94a3b8; /* Muted text color (light gray) */
+    
+    /* Border and shadow colors */
+    --border-color: #e2e8f0; /* Light border color */
+    --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1); /* Light shadow */
+    --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1); /* Medium shadow */
+    --shadow-heavy: 0 10px 25px rgba(0, 0, 0, 0.15); /* Heavy shadow */
+    
+    /* Spacing and sizing */
+    --border-radius: 8px; /* Standard border radius */
+    --border-radius-lg: 12px; /* Large border radius */
+    --transition: all 0.3s ease; /* Standard transition */
+    
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-size-sm: 0.875rem; /* Small text */
+    --font-size-base: 1rem; /* Base text size */
+    --font-size-lg: 1.125rem; /* Large text */
+    --font-size-xl: 1.25rem; /* Extra large text */
+    --font-size-2xl: 1.5rem; /* 2X large text */
+    --font-size-3xl: 1.875rem; /* 3X large text */
+}
+
+/* 
+   Dark Theme Variables
+   When the 'dark-theme' class is applied to the body, these variables override
+   the light theme colors to provide a dark mode experience.
+*/
+body.dark-theme {
+    --bg-primary: #0f172a; /* Dark background */
+    --bg-secondary: #1e293b; /* Secondary dark background */
+    --bg-tertiary: #334155; /* Tertiary dark background */
+    --text-primary: #f8fafc; /* Light text on dark background */
+    --text-secondary: #cbd5e1; /* Secondary light text */
+    --text-muted: #94a3b8; /* Muted light text */
+    --border-color: #334155; /* Dark border color */
+}
+
+/* 
+   Base Body Styles
+   Sets up the fundamental styling for the entire document including
+   font family, background color, text color, and smooth scrolling.
+*/
+body {
+    font-family: var(--font-family); /* Use custom font family */
+    background-color: var(--bg-primary); /* Set background color */
+    color: var(--text-primary); /* Set text color */
+    line-height: 1.6; /* Improve text readability */
+    transition: var(--transition); /* Smooth theme transitions */
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+/* 
+   Container Class
+   Provides consistent maximum width and centering for content sections.
+   Uses responsive padding to ensure content doesn't touch screen edges.
+*/
+.container {
+    max-width: 1200px; /* Maximum width for large screens */
+    margin: 0 auto; /* Center the container */
+    padding: 0 1rem; /* Add horizontal padding */
+}
+
+/* 
+   Header Styles
+   The main navigation header that contains logo, navigation menu, and user controls.
+   Uses flexbox for layout and is sticky to remain visible during scrolling.
+*/
+.header {
+    background-color: var(--bg-primary); /* Header background */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+    position: sticky; /* Stick to top when scrolling */
+    top: 0; /* Position at top */
+    z-index: 1000; /* Ensure header stays above other content */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.header .container {
+    display: flex; /* Use flexbox layout */
+    align-items: center; /* Center items vertically */
+    justify-content: space-between; /* Space items apart */
+    height: 70px; /* Fixed header height */
+}
+
+/* 
+   Logo Styles
+   Styles for the brand logo and name in the header.
+   Uses flexbox to align icon and text horizontally.
+*/
+.logo {
+    display: flex; /* Use flexbox */
+    align-items: center; /* Center items vertically */
+    gap: 0.5rem; /* Space between icon and text */
+    font-size: var(--font-size-xl); /* Large font size */
+    font-weight: 700; /* Bold font weight */
+    color: var(--primary-color); /* Primary brand color */
+    text-decoration: none; /* Remove underline */
+}
+
+.logo i {
+    font-size: 1.5rem; /* Icon size */
+}
+
+/* 
+   Navigation Styles
+   Main navigation menu that adapts to different screen sizes.
+   Hidden on mobile and shown as horizontal menu on desktop.
+*/
+.nav {
+    display: flex; /* Use flexbox layout */
+    gap: 2rem; /* Space between navigation links */
+}
+
+.nav-link {
+    color: var(--text-secondary); /* Secondary text color */
+    text-decoration: none; /* Remove underline */
+    font-weight: 500; /* Medium font weight */
+    transition: var(--transition); /* Smooth hover transitions */
+    position: relative; /* For active indicator */
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color); /* Primary color on hover/active */
+}
+
+/* Active navigation link indicator */
+.nav-link.active::after {
+    content: ''; /* Empty content for pseudo-element */
+    position: absolute; /* Position relative to parent */
+    bottom: -1.5rem; /* Position below text */
+    left: 0; /* Align to left */
+    right: 0; /* Align to right */
+    height: 2px; /* Indicator height */
+    background-color: var(--primary-color); /* Primary color */
+}
+
+/* 
+   Header Controls
+   Container for theme toggle, authentication buttons, and mobile menu toggle.
+   Uses flexbox to align items horizontally with proper spacing.
+*/
+.header-controls {
+    display: flex; /* Use flexbox layout */
+    align-items: center; /* Center items vertically */
+    gap: 1rem; /* Space between controls */
+}
+
+/* 
+   Theme Toggle Button
+   Button for switching between light and dark themes.
+   Styled as a circular button with icon.
+*/
+.theme-toggle {
+    background: none; /* No background */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: 50%; /* Circular shape */
+    width: 40px; /* Fixed width */
+    height: 40px; /* Fixed height */
+    display: flex; /* Use flexbox */
+    align-items: center; /* Center icon vertically */
+    justify-content: center; /* Center icon horizontally */
+    color: var(--text-secondary); /* Secondary text color */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.theme-toggle:hover {
+    background-color: var(--bg-secondary); /* Light background on hover */
+    color: var(--primary-color); /* Primary color on hover */
+}
+
+/* 
+   Authentication Buttons
+   Container and styles for login/register buttons.
+   Uses flexbox layout with gap for spacing.
+*/
+.auth-buttons {
+    display: flex; /* Use flexbox layout */
+    gap: 0.5rem; /* Small gap between buttons */
+}
+
+/* 
+   User Menu Styles
+   Dropdown menu shown when user is logged in.
+   Includes user avatar and dropdown with user options.
+*/
+.user-menu {
+    position: relative; /* For dropdown positioning */
+}
+
+.user-avatar {
+    background: none; /* No background */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    padding: 0.5rem 1rem; /* Internal padding */
+    display: flex; /* Use flexbox */
+    align-items: center; /* Center items vertically */
+    gap: 0.5rem; /* Space between icon and text */
+    color: var(--text-primary); /* Primary text color */
+    cursor: pointer; /* Pointer cursor */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.user-avatar:hover {
+    background-color: var(--bg-secondary); /* Light background on hover */
+}
+
+.user-dropdown {
+    position: absolute; /* Position relative to parent */
+    top: 100%; /* Position below avatar */
+    right: 0; /* Align to right edge */
+    background-color: var(--bg-primary); /* Primary background */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    box-shadow: var(--shadow-medium); /* Medium shadow */
+    min-width: 150px; /* Minimum width */
+    display: none; /* Hidden by default */
+    z-index: 1001; /* Above other content */
+}
+
+.user-dropdown.show {
+    display: block; /* Show when active */
+}
+
+.user-dropdown a {
+    display: block; /* Block display */
+    padding: 0.75rem 1rem; /* Internal padding */
+    color: var(--text-primary); /* Primary text color */
+    text-decoration: none; /* Remove underline */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.user-dropdown a:hover {
+    background-color: var(--bg-secondary); /* Light background on hover */
+}
+
+/* 
+   Mobile Menu Toggle
+   Hamburger menu button shown only on mobile devices.
+   Hidden on desktop screens using media queries.
+*/
+.mobile-toggle {
+    display: none; /* Hidden by default */
+    background: none; /* No background */
+    border: none; /* No border */
+    font-size: 1.5rem; /* Large icon size */
+    color: var(--text-primary); /* Primary text color */
+    cursor: pointer; /* Pointer cursor */
+}
+
+/* 
+   Button Styles
+   Reusable button components with different variants (primary, outline, secondary).
+   Includes hover states and consistent styling across the application.
+*/
+.btn {
+    display: inline-flex; /* Inline flexbox */
+    align-items: center; /* Center content vertically */
+    justify-content: center; /* Center content horizontally */
+    gap: 0.5rem; /* Space between icon and text */
+    padding: 0.75rem 1.5rem; /* Internal padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+    font-size: var(--font-size-base); /* Base font size */
+    font-weight: 500; /* Medium font weight */
+    text-decoration: none; /* Remove underline */
+    cursor: pointer; /* Pointer cursor */
+    transition: var(--transition); /* Smooth transitions */
+    border: 1px solid transparent; /* Transparent border by default */
+}
+
+/* Primary button variant */
+.btn-primary {
+    background-color: var(--primary-color); /* Primary background */
+    color: white; /* White text */
+    border-color: var(--primary-color); /* Primary border */
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover); /* Darker background on hover */
+    border-color: var(--primary-hover); /* Darker border on hover */
+}
+
+/* Outline button variant */
+.btn-outline {
+    background-color: transparent; /* Transparent background */
+    color: var(--primary-color); /* Primary text color */
+    border-color: var(--primary-color); /* Primary border */
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color); /* Primary background on hover */
+    color: white; /* White text on hover */
+}
+
+/* Secondary button variant */
+.btn-secondary {
+    background-color: var(--bg-secondary); /* Secondary background */
+    color: var(--text-primary); /* Primary text color */
+    border-color: var(--border-color); /* Light border */
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-tertiary); /* Tertiary background on hover */
+}
+
+/* Full width button */
+.btn-full {
+    width: 100%; /* Full width */
+}
+
+/* 
+   Main Content Area
+   Container for all page sections with proper spacing from header.
+*/
+.main {
+    margin-top: 0; /* No top margin (header is sticky) */
+}
+
+/* 
+   Section Styles
+   Base styles for content sections. Sections are hidden by default
+   and shown when they have the 'active' class.
+*/
+.section {
+    display: none; /* Hidden by default */
+    min-height: calc(100vh - 70px); /* Full height minus header */
+}
+
+.section.active {
+    display: block; /* Show active section */
+}
+
+/* 
+   Section Header
+   Consistent styling for section titles and descriptions.
+   Used across multiple sections for uniformity.
+*/
+.section-header {
+    text-align: center; /* Center align text */
+    margin-bottom: 3rem; /* Bottom margin */
+    padding: 3rem 0 1rem; /* Top and bottom padding */
+}
+
+.section-header h1 {
+    font-size: var(--font-size-3xl); /* Large font size */
+    font-weight: 700; /* Bold font weight */
+    margin-bottom: 1rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.section-header p {
+    font-size: var(--font-size-lg); /* Large font size */
+    color: var(--text-secondary); /* Secondary text color */
+    max-width: 600px; /* Maximum width */
+    margin: 0 auto; /* Center align */
+}
+
+/* 
+   Hero Section
+   Large banner area on the home page with welcome message and call-to-action buttons.
+   Uses gradient background and centered content layout.
+*/
+.hero {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover)); /* Gradient background */
+    color: white; /* White text */
+    padding: 6rem 0; /* Large vertical padding */
+    text-align: center; /* Center align text */
+}
+
+.hero-content h1 {
+    font-size: 3rem; /* Large heading */
+    font-weight: 700; /* Bold font weight */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.hero-content p {
+    font-size: var(--font-size-xl); /* Extra large font */
+    margin-bottom: 2rem; /* Bottom margin */
+    opacity: 0.9; /* Slightly transparent */
+}
+
+.hero-buttons {
+    display: flex; /* Use flexbox */
+    gap: 1rem; /* Space between buttons */
+    justify-content: center; /* Center buttons */
+    flex-wrap: wrap; /* Wrap on small screens */
+}
+
+/* 
+   Statistics Section
+   Displays key metrics about the library in a grid layout.
+   Each stat card shows an icon, number, and description.
+*/
+.stats {
+    padding: 4rem 0; /* Vertical padding */
+    background-color: var(--bg-secondary); /* Secondary background */
+}
+
+.stats-grid {
+    display: grid; /* Use CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive columns */
+    gap: 2rem; /* Gap between grid items */
+}
+
+.stat-card {
+    background-color: var(--bg-primary); /* Primary background */
+    padding: 2rem; /* Internal padding */
+    border-radius: var(--border-radius-lg); /* Large border radius */
+    text-align: center; /* Center align text */
+    box-shadow: var(--shadow-light); /* Light shadow */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.stat-card:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: var(--shadow-medium); /* Medium shadow on hover */
+}
+
+.stat-card i {
+    font-size: 2.5rem; /* Large icon */
+    color: var(--primary-color); /* Primary color */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.stat-card h3 {
+    font-size: 2rem; /* Large number */
+    font-weight: 700; /* Bold font weight */
+    color: var(--text-primary); /* Primary text color */
+    margin-bottom: 0.5rem; /* Bottom margin */
+}
+
+.stat-card p {
+    color: var(--text-secondary); /* Secondary text color */
+    font-size: var(--font-size-lg); /* Large font size */
+}
+
+/* 
+   Featured Books Section
+   Showcases selected books on the home page.
+   Uses the same grid layout as the main books section.
+*/
+.featured-books {
+    padding: 4rem 0; /* Vertical padding */
+}
+
+.featured-books h2 {
+    text-align: center; /* Center align heading */
+    font-size: var(--font-size-2xl); /* 2X large font */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 3rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+/* 
+   Books Grid
+   Responsive grid layout for displaying books.
+   Adapts to different screen sizes with flexible columns.
+*/
+.books-grid {
+    display: grid; /* Use CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Responsive columns */
+    gap: 2rem; /* Gap between grid items */
+    margin-top: 2rem; /* Top margin */
+}
+
+/* 
+   Book Card
+   Individual book display component with cover image, title, author, and actions.
+   Includes hover effects and consistent styling.
+*/
+.book-card {
+    background-color: var(--bg-primary); /* Primary background */
+    border-radius: var(--border-radius-lg); /* Large border radius */
+    overflow: hidden; /* Hide overflow */
+    box-shadow: var(--shadow-light); /* Light shadow */
+    transition: var(--transition); /* Smooth transitions */
+    cursor: pointer; /* Pointer cursor */
+}
+
+.book-card:hover {
+    transform: translateY(-4px); /* Lift on hover */
+    box-shadow: var(--shadow-heavy); /* Heavy shadow on hover */
+}
+
+.book-cover {
+    width: 100%; /* Full width */
+    height: 300px; /* Fixed height */
+    overflow: hidden; /* Hide overflow */
+    position: relative; /* For overlay positioning */
+}
+
+.book-cover img {
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    object-fit: cover; /* Cover entire area */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.book-card:hover .book-cover img {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+.book-info {
+    padding: 1.5rem; /* Internal padding */
+}
+
+.book-title {
+    font-size: var(--font-size-lg); /* Large font size */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 0.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+    line-height: 1.4; /* Improved line height */
+}
+
+.book-author {
+    color: var(--text-secondary); /* Secondary text color */
+    margin-bottom: 0.75rem; /* Bottom margin */
+}
+
+.book-genre {
+    display: inline-block; /* Inline block display */
+    background-color: var(--bg-secondary); /* Secondary background */
+    color: var(--text-secondary); /* Secondary text color */
+    padding: 0.25rem 0.75rem; /* Small padding */
+    border-radius: 1rem; /* Rounded corners */
+    font-size: var(--font-size-sm); /* Small font size */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.book-rating {
+    display: flex; /* Use flexbox */
+    align-items: center; /* Center items vertically */
+    gap: 0.5rem; /* Space between stars and text */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.stars {
+    display: flex; /* Use flexbox */
+    gap: 0.125rem; /* Small gap between stars */
+}
+
+.stars i {
+    color: #fbbf24; /* Gold color for stars */
+    font-size: 0.875rem; /* Small font size */
+}
+
+.book-status {
+    font-size: var(--font-size-sm); /* Small font size */
+    font-weight: 500; /* Medium font weight */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.book-status.available {
+    color: var(--success-color); /* Green for available */
+}
+
+.book-status.checked-out {
+    color: var(--error-color); /* Red for checked out */
+}
+
+.book-actions {
+    display: flex; /* Use flexbox */
+    gap: 0.5rem; /* Space between buttons */
+    flex-wrap: wrap; /* Wrap on small screens */
+}
+
+.book-actions .btn {
+    flex: 1; /* Equal width buttons */
+    font-size: var(--font-size-sm); /* Small font size */
+    padding: 0.5rem 1rem; /* Smaller padding */
+}
+
+/* 
+   Search and Filter Controls
+   Interface for searching and filtering books.
+   Uses flexbox layout that adapts to different screen sizes.
+*/
+.search-filters {
+    display: flex; /* Use flexbox */
+    flex-direction: column; /* Stack vertically */
+    gap: 1rem; /* Space between elements */
+    margin-bottom: 2rem; /* Bottom margin */
+    padding: 2rem 0; /* Vertical padding */
+}
+
+.search-box {
+    position: relative; /* For icon positioning */
+    flex: 1; /* Take available space */
+}
+
+.search-box i {
+    position: absolute; /* Position relative to parent */
+    left: 1rem; /* Left position */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Adjust for exact center */
+    color: var(--text-muted); /* Muted text color */
+}
+
+.search-box input {
+    width: 100%; /* Full width */
+    padding: 0.75rem 1rem 0.75rem 3rem; /* Padding with space for icon */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    font-size: var(--font-size-base); /* Base font size */
+    background-color: var(--bg-primary); /* Primary background */
+    color: var(--text-primary); /* Primary text color */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.search-box input:focus {
+    outline: none; /* Remove default outline */
+    border-color: var(--primary-color); /* Primary border on focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); /* Focus shadow */
+}
+
+.filters {
+    display: flex; /* Use flexbox */
+    gap: 1rem; /* Space between filters */
+    flex-wrap: wrap; /* Wrap on small screens */
+}
+
+.filters select {
+    padding: 0.75rem 1rem; /* Internal padding */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    background-color: var(--bg-primary); /* Primary background */
+    color: var(--text-primary); /* Primary text color */
+    font-size: var(--font-size-base); /* Base font size */
+    cursor: pointer; /* Pointer cursor */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.filters select:focus {
+    outline: none; /* Remove default outline */
+    border-color: var(--primary-color); /* Primary border on focus */
+}
+
+/* 
+   Dashboard Styles
+   User dashboard interface with tabs for different sections.
+   Includes styles for checked out books, history, and settings.
+*/
+.dashboard-tabs,
+.admin-tabs {
+    display: flex; /* Use flexbox */
+    gap: 0.5rem; /* Space between tabs */
+    margin-bottom: 2rem; /* Bottom margin */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+}
+
+.tab-btn {
+    background: none; /* No background */
+    border: none; /* No border */
+    padding: 1rem 1.5rem; /* Internal padding */
+    font-size: var(--font-size-base); /* Base font size */
+    font-weight: 500; /* Medium font weight */
+    color: var(--text-secondary); /* Secondary text color */
+    cursor: pointer; /* Pointer cursor */
+    transition: var(--transition); /* Smooth transitions */
+    border-bottom: 2px solid transparent; /* Transparent bottom border */
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    color: var(--primary-color); /* Primary color on hover/active */
+    border-bottom-color: var(--primary-color); /* Primary bottom border */
+}
+
+.tab-content {
+    display: none; /* Hidden by default */
+}
+
+.tab-content.active {
+    display: block; /* Show active tab */
+}
+
+.dashboard-grid {
+    display: grid; /* Use CSS Grid */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Responsive columns */
+    gap: 1.5rem; /* Gap between items */
+}
+
+/* 
+   Checkout Card
+   Displays checked out books with due date and return options.
+   Includes visual indicators for overdue books.
+*/
+.checkout-card {
+    background-color: var(--bg-primary); /* Primary background */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    padding: 1.5rem; /* Internal padding */
+    box-shadow: var(--shadow-light); /* Light shadow */
+}
+
+.checkout-card.overdue {
+    border-color: var(--error-color); /* Red border for overdue */
+    background-color: rgba(239, 68, 68, 0.05); /* Light red background */
+}
+
+.checkout-info h4 {
+    font-size: var(--font-size-lg); /* Large font size */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 0.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.checkout-info p {
+    color: var(--text-secondary); /* Secondary text color */
+    margin-bottom: 0.25rem; /* Small bottom margin */
+}
+
+.due-date {
+    font-weight: 500; /* Medium font weight */
+    margin-top: 1rem; /* Top margin */
+}
+
+.due-date.overdue {
+    color: var(--error-color); /* Red color for overdue */
+}
+
+.due-date.due-soon {
+    color: var(--warning-color); /* Orange color for due soon */
+}
+
+/* 
+   History List
+   Displays user's reading history in a clean list format.
+   Each item shows book details and checkout/return dates.
+*/
+.history-list {
+    space-y: 1rem; /* Space between items */
+}
+
+.history-item {
+    background-color: var(--bg-primary); /* Primary background */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    padding: 1.5rem; /* Internal padding */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.history-item h4 {
+    font-size: var(--font-size-lg); /* Large font size */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 0.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.history-item p {
+    color: var(--text-secondary); /* Secondary text color */
+    margin-bottom: 0.25rem; /* Small bottom margin */
+}
+
+/* 
+   Settings Form
+   User profile settings form with consistent styling.
+   Includes form groups and proper spacing.
+*/
+.settings-form {
+    max-width: 500px; /* Maximum width */
+    margin: 0 auto; /* Center align */
+}
+
+.settings-form h3 {
+    font-size: var(--font-size-xl); /* Extra large font */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 2rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+/* 
+   Form Styles
+   Consistent styling for all forms throughout the application.
+   Includes form groups, labels, inputs, and validation states.
+*/
+.form-group {
+    margin-bottom: 1.5rem; /* Bottom margin */
+}
+
+.form-group label {
+    display: block; /* Block display */
+    font-weight: 500; /* Medium font weight */
+    margin-bottom: 0.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%; /* Full width */
+    padding: 0.75rem 1rem; /* Internal padding */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    font-size: var(--font-size-base); /* Base font size */
+    background-color: var(--bg-primary); /* Primary background */
+    color: var(--text-primary); /* Primary text color */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none; /* Remove default outline */
+    border-color: var(--primary-color); /* Primary border on focus */
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); /* Focus shadow */
+}
+
+.form-group small {
+    display: block; /* Block display */
+    margin-top: 0.25rem; /* Top margin */
+    color: var(--text-muted); /* Muted text color */
+    font-size: var(--font-size-sm); /* Small font size */
+}
+
+/* 
+   Admin Panel Styles
+   Administrative interface with tables and management controls.
+   Includes responsive table design and action buttons.
+*/
+.admin-header {
+    display: flex; /* Use flexbox */
+    justify-content: space-between; /* Space items apart */
+    align-items: center; /* Center items vertically */
+    margin-bottom: 2rem; /* Bottom margin */
+}
+
+.admin-header h3 {
+    font-size: var(--font-size-xl); /* Extra large font */
+    font-weight: 600; /* Semi-bold font weight */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.admin-table {
+    background-color: var(--bg-primary); /* Primary background */
+    border-radius: var(--border-radius); /* Rounded corners */
+    overflow: hidden; /* Hide overflow */
+    box-shadow: var(--shadow-light); /* Light shadow */
+}
+
+.admin-table table {
+    width: 100%; /* Full width */
+    border-collapse: collapse; /* Collapse borders */
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1rem; /* Internal padding */
+    text-align: left; /* Left align text */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+}
+
+.admin-table th {
+    background-color: var(--bg-secondary); /* Secondary background */
+    font-weight: 600; /* Semi-bold font weight */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.admin-table td {
+    color: var(--text-secondary); /* Secondary text color */
+}
+
+.admin-table tr:hover {
+    background-color: var(--bg-secondary); /* Light background on hover */
+}
+
+/* 
+   Activity Logs
+   Displays system activity logs in a clean, readable format.
+   Each log entry shows timestamp, action, and relevant details.
+*/
+.logs-container {
+    max-height: 500px; /* Maximum height */
+    overflow-y: auto; /* Vertical scroll */
+    background-color: var(--bg-primary); /* Primary background */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+}
+
+.log-entry {
+    padding: 1rem; /* Internal padding */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+    display: flex; /* Use flexbox */
+    justify-content: space-between; /* Space items apart */
+    align-items: flex-start; /* Align items to top */
+}
+
+.log-entry:last-child {
+    border-bottom: none; /* Remove border from last item */
+}
+
+.log-content {
+    flex: 1; /* Take available space */
+}
+
+.log-action {
+    font-weight: 500; /* Medium font weight */
+    color: var(--text-primary); /* Primary text color */
+    margin-bottom: 0.25rem; /* Bottom margin */
+}
+
+.log-details {
+    color: var(--text-secondary); /* Secondary text color */
+    font-size: var(--font-size-sm); /* Small font size */
+}
+
+.log-timestamp {
+    color: var(--text-muted); /* Muted text color */
+    font-size: var(--font-size-sm); /* Small font size */
+    white-space: nowrap; /* Prevent wrapping */
+}
+
+/* 
+   About and Contact Sections
+   Static content pages with consistent styling and layout.
+   Includes contact form and information display.
+*/
+.about-content,
+.contact-content {
+    max-width: 800px; /* Maximum width */
+    margin: 0 auto; /* Center align */
+    padding: 2rem 0; /* Vertical padding */
+}
+
+.about-text h3 {
+    font-size: var(--font-size-xl); /* Extra large font */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 1rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.about-text p,
+.about-text li {
+    color: var(--text-secondary); /* Secondary text color */
+    line-height: 1.7; /* Improved line height */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.about-text ul {
+    padding-left: 1.5rem; /* Left padding for list */
+}
+
+.contact-content {
+    display: grid; /* Use CSS Grid */
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 3rem; /* Gap between columns */
+    align-items: start; /* Align items to top */
+}
+
+.contact-info {
+    space-y: 2rem; /* Space between items */
+}
+
+.contact-item {
+    display: flex; /* Use flexbox */
+    align-items: flex-start; /* Align items to top */
+    gap: 1rem; /* Space between icon and content */
+    margin-bottom: 2rem; /* Bottom margin */
+}
+
+.contact-item i {
+    font-size: 1.5rem; /* Large icon */
+    color: var(--primary-color); /* Primary color */
+    margin-top: 0.25rem; /* Small top margin */
+}
+
+.contact-item h4 {
+    font-size: var(--font-size-lg); /* Large font size */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 0.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.contact-item p {
+    color: var(--text-secondary); /* Secondary text color */
+}
+
+.contact-form {
+    background-color: var(--bg-secondary); /* Secondary background */
+    padding: 2rem; /* Internal padding */
+    border-radius: var(--border-radius-lg); /* Large border radius */
+}
+
+/* 
+   Modal Styles
+   Overlay dialogs for login, register, book details, and other interactions.
+   Includes backdrop, content area, and responsive design.
+*/
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Fixed positioning */
+    top: 0; /* Top position */
+    left: 0; /* Left position */
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent backdrop */
+    z-index: 2000; /* High z-index */
+    overflow-y: auto; /* Vertical scroll */
+}
+
+.modal.show {
+    display: flex; /* Show as flexbox */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+    padding: 1rem; /* Padding around content */
+}
+
+.modal-content {
+    background-color: var(--bg-primary); /* Primary background */
+    border-radius: var(--border-radius-lg); /* Large border radius */
+    box-shadow: var(--shadow-heavy); /* Heavy shadow */
+    width: 100%; /* Full width */
+    max-width: 500px; /* Maximum width */
+    max-height: 90vh; /* Maximum height */
+    overflow-y: auto; /* Vertical scroll */
+}
+
+.modal-large {
+    max-width: 800px; /* Larger maximum width */
+}
+
+.modal-header {
+    display: flex; /* Use flexbox */
+    justify-content: space-between; /* Space items apart */
+    align-items: center; /* Center items vertically */
+    padding: 1.5rem 2rem; /* Internal padding */
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+}
+
+.modal-header h2 {
+    font-size: var(--font-size-xl); /* Extra large font */
+    font-weight: 600; /* Semi-bold font weight */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.modal-close {
+    background: none; /* No background */
+    border: none; /* No border */
+    font-size: 1.5rem; /* Large font size */
+    color: var(--text-muted); /* Muted text color */
+    cursor: pointer; /* Pointer cursor */
+    padding: 0.5rem; /* Small padding */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.modal-close:hover {
+    color: var(--text-primary); /* Primary color on hover */
+}
+
+.modal-content form {
+    padding: 2rem; /* Internal padding */
+}
+
+.modal-footer {
+    text-align: center; /* Center align text */
+    padding: 1rem 2rem 2rem; /* Padding */
+    color: var(--text-secondary); /* Secondary text color */
+}
+
+.modal-footer a {
+    color: var(--primary-color); /* Primary color */
+    text-decoration: none; /* Remove underline */
+}
+
+.modal-footer a:hover {
+    text-decoration: underline; /* Underline on hover */
+}
+
+/* 
+   Book Details Modal
+   Special styling for the book details modal with cover image and information.
+   Includes reviews section and rating system.
+*/
+.book-details {
+    display: grid; /* Use CSS Grid */
+    grid-template-columns: 200px 1fr; /* Fixed width for cover, flexible for info */
+    gap: 2rem; /* Gap between columns */
+    padding: 2rem; /* Internal padding */
+}
+
+.book-details .book-cover {
+    width: 200px; /* Fixed width */
+    height: 300px; /* Fixed height */
+    border-radius: var(--border-radius); /* Rounded corners */
+    overflow: hidden; /* Hide overflow */
+    box-shadow: var(--shadow-medium); /* Medium shadow */
+}
+
+.book-details .book-cover img {
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    object-fit: cover; /* Cover entire area */
+}
+
+.book-info h3 {
+    font-size: var(--font-size-2xl); /* 2X large font */
+    font-weight: 700; /* Bold font weight */
+    margin-bottom: 0.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.book-info .book-author {
+    font-size: var(--font-size-lg); /* Large font size */
+    color: var(--text-secondary); /* Secondary text color */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.book-info .book-rating {
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.book-info p {
+    margin-bottom: 0.75rem; /* Bottom margin */
+    color: var(--text-secondary); /* Secondary text color */
+}
+
+.book-description {
+    line-height: 1.6; /* Improved line height */
+    margin-top: 1rem; /* Top margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.book-actions {
+    margin-top: 2rem; /* Top margin */
+    display: flex; /* Use flexbox */
+    gap: 1rem; /* Space between buttons */
+    flex-wrap: wrap; /* Wrap on small screens */
+}
+
+/* 
+   Reviews Section
+   User reviews and rating system for books.
+   Includes add review form and reviews list.
+*/
+.reviews-section {
+    border-top: 1px solid var(--border-color); /* Top border */
+    padding: 2rem; /* Internal padding */
+}
+
+.reviews-section h4 {
+    font-size: var(--font-size-xl); /* Extra large font */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 1.5rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.add-review {
+    background-color: var(--bg-secondary); /* Secondary background */
+    padding: 1.5rem; /* Internal padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+    margin-bottom: 2rem; /* Bottom margin */
+}
+
+.add-review h5 {
+    font-size: var(--font-size-lg); /* Large font size */
+    font-weight: 600; /* Semi-bold font weight */
+    margin-bottom: 1rem; /* Bottom margin */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.rating-input {
+    display: flex; /* Use flexbox */
+    align-items: center; /* Center items vertically */
+    gap: 1rem; /* Space between elements */
+    margin-bottom: 1rem; /* Bottom margin */
+}
+
+.star-rating {
+    display: flex; /* Use flexbox */
+    gap: 0.25rem; /* Space between stars */
+}
+
+.star-rating i {
+    font-size: 1.25rem; /* Large font size */
+    color: var(--text-muted); /* Muted color by default */
+    cursor: pointer; /* Pointer cursor */
+    transition: var(--transition); /* Smooth transitions */
+}
+
+.star-rating i:hover,
+.star-rating i.active {
+    color: #fbbf24; /* Gold color for active/hover */
+}
+
+.add-review textarea {
+    width: 100%; /* Full width */
+    min-height: 100px; /* Minimum height */
+    margin-bottom: 1rem; /* Bottom margin */
+    padding: 0.75rem; /* Internal padding */
+    border: 1px solid var(--border-color); /* Light border */
+    border-radius: var(--border-radius); /* Rounded corners */
+    background-color: var(--bg-primary); /* Primary background */
+    color: var(--text-primary); /* Primary text color */
+    resize: vertical; /* Allow vertical resize */
+}
+
+.reviews-list {
+    space-y: 1.5rem; /* Space between reviews */
+}
+
+.review-item {
+    border-bottom: 1px solid var(--border-color); /* Bottom border */
+    padding-bottom: 1.5rem; /* Bottom padding */
+    margin-bottom: 1.5rem; /* Bottom margin */
+}
+
+.review-item:last-child {
+    border-bottom: none; /* Remove border from last item */
+    margin-bottom: 0; /* Remove margin from last item */
+}
+
+.review-header {
+    display: flex; /* Use flexbox */
+    justify-content: space-between; /* Space items apart */
+    align-items: center; /* Center items vertically */
+    margin-bottom: 0.5rem; /* Bottom margin */
+}
+
+.review-author {
+    font-weight: 600; /* Semi-bold font weight */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.review-date {
+    color: var(--text-muted); /* Muted text color */
+    font-size: var(--font-size-sm); /* Small font size */
+}
+
+.review-rating {
+    margin-bottom: 0.5rem; /* Bottom margin */
+}
+
+.review-text {
+    color: var(--text-secondary); /* Secondary text color */
+    line-height: 1.6; /* Improved line height */
+}
+
+/* 
+   Toast Notification
+   Temporary notification messages that appear at the bottom of the screen.
+   Used for success, error, and info messages.
+*/
+.toast {
+    position: fixed; /* Fixed positioning */
+    bottom: 2rem; /* Bottom position */
+    right: 2rem; /* Right position */
+    background-color: var(--primary-color); /* Primary background */
+    color: white; /* White text */
+    padding: 1rem 1.5rem; /* Internal padding */
+    border-radius: var(--border-radius); /* Rounded corners */
+    box-shadow: var(--shadow-heavy); /* Heavy shadow */
+    transform: translateY(100px); /* Hidden by default */
+    opacity: 0; /* Transparent by default */
+    transition: all 0.3s ease; /* Smooth transitions */
+    z-index: 3000; /* High z-index */
+    max-width: 300px; /* Maximum width */
+}
+
+.toast.show {
+    transform: translateY(0); /* Show position */
+    opacity: 1; /* Fully opaque */
+}
+
+.toast.success {
+    background-color: var(--success-color); /* Green background */
+}
+
+.toast.error {
+    background-color: var(--error-color); /* Red background */
+}
+
+.toast.warning {
+    background-color: var(--warning-color); /* Orange background */
+}
+
+/* 
+   Responsive Design
+   Media queries for different screen sizes to ensure the application
+   works well on mobile, tablet, and desktop devices.
+*/
+
+/* Tablet styles (768px and below) */
+@media (max-width: 768px) {
+    /* Hide desktop navigation and show mobile toggle */
+    .nav {
+        display: none; /* Hide navigation */
+        position: absolute; /* Absolute positioning */
+        top: 100%; /* Position below header */
+        left: 0; /* Left align */
+        right: 0; /* Right align */
+        background-color: var(--bg-primary); /* Primary background */
+        border-top: 1px solid var(--border-color); /* Top border */
+        flex-direction: column; /* Stack vertically */
+        padding: 1rem; /* Internal padding */
+        gap: 0; /* No gap */
+    }
+    
+    .nav.show {
+        display: flex; /* Show when active */
+    }
+    
+    .nav-link {
+        padding: 0.75rem 0; /* Vertical padding */
+        border-bottom: 1px solid var(--border-color); /* Bottom border */
+    }
+    
+    .nav-link:last-child {
+        border-bottom: none; /* Remove border from last item */
+    }
+    
+    .mobile-toggle {
+        display: block; /* Show mobile toggle */
+    }
+    
+    /* Adjust hero section for mobile */
+    .hero-content h1 {
+        font-size: 2rem; /* Smaller heading */
+    }
+    
+    .hero-buttons {
+        flex-direction: column; /* Stack buttons vertically */
+        align-items: center; /* Center buttons */
+    }
+    
+    /* Adjust stats grid for mobile */
+    .stats-grid {
+        grid-template-columns: 1fr; /* Single column */
+    }
+    
+    /* Adjust books grid for mobile */
+    .books-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Smaller minimum width */
+    }
+    
+    /* Stack search filters vertically */
+    .search-filters {
+        flex-direction: column; /* Stack vertically */
+    }
+    
+    .filters {
+        flex-direction: column; /* Stack filters vertically */
+    }
+    
+    /* Adjust dashboard tabs for mobile */
+    .dashboard-tabs,
+    .admin-tabs {
+        flex-wrap: wrap; /* Allow wrapping */
+    }
+    
+    /* Stack contact content vertically */
+    .contact-content {
+        grid-template-columns: 1fr; /* Single column */
+        gap: 2rem; /* Smaller gap */
+    }
+    
+    /* Adjust book details modal for mobile */
+    .book-details {
+        grid-template-columns: 1fr; /* Single column */
+        text-align: center; /* Center align */
+    }
+    
+    .book-details .book-cover {
+        width: 150px; /* Smaller width */
+        height: 225px; /* Smaller height */
+        margin: 0 auto; /* Center align */
+    }
+    
+    /* Adjust admin table for mobile */
+    .admin-table {
+        overflow-x: auto; /* Horizontal scroll */
+    }
+    
+    .admin-table table {
+        min-width: 600px; /* Minimum width */
+    }
+    
+    /* Adjust toast position for mobile */
+    .toast {
+        bottom: 1rem; /* Smaller bottom position */
+        right: 1rem; /* Smaller right position */
+        left: 1rem; /* Add left position */
+        max-width: none; /* Remove max width */
+    }
+}
+
+/* Mobile styles (480px and below) */
+@media (max-width: 480px) {
+    /* Adjust container padding */
+    .container {
+        padding: 0 0.75rem; /* Smaller horizontal padding */
+    }
+    
+    /* Adjust header height */
+    .header .container {
+        height: 60px; /* Smaller header height */
+    }
+    
+    /* Adjust section header */
+    .section-header {
+        padding: 2rem 0 1rem; /* Smaller padding */
+    }
+    
+    .section-header h1 {
+        font-size: var(--font-size-2xl); /* Smaller heading */
+    }
+    
+    /* Adjust hero section */
+    .hero {
+        padding: 4rem 0; /* Smaller padding */
+    }
+    
+    .hero-content h1 {
+        font-size: 1.75rem; /* Even smaller heading */
+    }
+    
+    /* Adjust books grid */
+    .books-grid {
+        grid-template-columns: 1fr; /* Single column */
+    }
+    
+    /* Adjust book actions */
+    .book-actions {
+        flex-direction: column; /* Stack buttons vertically */
+    }
+    
+    /* Adjust modal content */
+    .modal-content {
+        margin: 0.5rem; /* Smaller margin */
+    }
+    
+    .modal-header,
+    .modal-content form {
+        padding: 1rem; /* Smaller padding */
+    }
+    
+    /* Adjust dashboard grid */
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Single column */
+    }
+}
+
+/* Large desktop styles (1200px and above) */
+@media (min-width: 1200px) {
+    /* Increase container max width */
+    .container {
+        max-width: 1400px; /* Larger max width */
+    }
+    
+    /* Adjust books grid for large screens */
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Larger minimum width */
+    }
+    
+    /* Adjust hero content */
+    .hero-content h1 {
+        font-size: 3.5rem; /* Larger heading */
+    }
+}
+
+/* Print styles */
+@media print {
+    /* Hide interactive elements when printing */
+    .header,
+    .hero-buttons,
+    .search-filters,
+    .book-actions,
+    .modal,
+    .toast {
+        display: none; /* Hide elements */
+    }
+    
+    /* Adjust colors for print */
+    body {
+        background-color: white; /* White background */
+        color: black; /* Black text */
+    }
+    
+    /* Remove shadows and borders */
+    .book-card,
+    .stat-card,
+    .checkout-card {
+        box-shadow: none; /* Remove shadows */
+        border: 1px solid #ccc; /* Light border */
+    }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    /* Reduce animations for users who prefer less motion */
+    * {
+        animation-duration: 0.01ms !important; /* Very short animations */
+        animation-iteration-count: 1 !important; /* Single iteration */
+        transition-duration: 0.01ms !important; /* Very short transitions */
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    /* Increase contrast for better accessibility */
+    :root {
+        --border-color: #000000; /* Black borders */
+        --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.3); /* Darker shadows */
+        --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.3); /* Darker shadows */
+        --shadow-heavy: 0 10px 25px rgba(0, 0, 0, 0.4); /* Darker shadows */
+    }
+}

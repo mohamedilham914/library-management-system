@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHaven - Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 
+        Main navigation header that contains the logo, navigation menu, and user controls.
+        This header is sticky and responsive, collapsing into a hamburger menu on mobile devices.
+    -->
+    <header class="header">
+        <div class="container">
+            <!-- Logo and brand name -->
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <span>BookHaven</span>
+            </div>
+            
+            <!-- Main navigation menu -->
+            <nav class="nav" id="nav">
+                <a href="#" onclick="showSection('home')" class="nav-link active">Home</a>
+                <a href="#" onclick="showSection('books')" class="nav-link">Books</a>
+                <a href="#" onclick="showSection('about')" class="nav-link">About</a>
+                <a href="#" onclick="showSection('contact')" class="nav-link">Contact</a>
+            </nav>
+            
+            <!-- User controls and theme toggle -->
+            <div class="header-controls">
+                <!-- Theme toggle button for dark/light mode -->
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <!-- User authentication buttons -->
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" onclick="showLoginModal()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegisterModal()">Register</button>
+                </div>
+                
+                <!-- User menu (shown when logged in) -->
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-avatar" onclick="toggleUserDropdown()">
+                        <i class="fas fa-user"></i>
+                        <span id="userName"></span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+                        <a href="#" onclick="showSection('wishlist')">Wishlist</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu toggle -->
+                <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Main content area that contains all the different sections of the application.
+        Each section is hidden/shown based on user navigation.
+    -->
+    <main class="main">
+        <!-- 
+            Home Section: Landing page with hero banner, featured books, and quick stats.
+            This is the first section users see when they visit the site.
+        -->
+        <section id="home" class="section active">
+            <!-- Hero banner with welcome message and call-to-action -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Welcome to BookHaven</h1>
+                        <p>Discover, borrow, and manage your favorite books in our comprehensive digital library</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="showSection('books')">Browse Books</button>
+                            <button class="btn btn-outline" onclick="showLoginModal()">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick statistics about the library -->
+            <div class="stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h3 id="totalBooks">0</h3>
+                            <p>Total Books</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3 id="totalMembers">0</h3>
+                            <p>Active Members</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-bookmark"></i>
+                            <h3 id="totalCheckouts">0</h3>
+                            <p>Books Checked Out</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured books section -->
+            <div class="featured-books">
+                <div class="container">
+                    <h2>Featured Books</h2>
+                    <div class="books-grid" id="featuredBooksGrid">
+                        <!-- Featured books will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Books Section: Main book browsing interface with search, filters, and book grid.
+            Users can search, filter, and view all available books here.
+        -->
+        <section id="books" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Book Collection</h1>
+                    <p>Explore our vast collection of books across various genres</p>
+                </div>
+                
+                <!-- Search and filter controls -->
+                <div class="search-filters">
+                    <!-- Search input -->
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search books by title, author, or genre..." onkeyup="filterBooks()">
+                    </div>
+                    
+                    <!-- Filter controls -->
+                    <div class="filters">
+                        <select id="genreFilter" onchange="filterBooks()">
+                            <option value="">All Genres</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Biography">Biography</option>
+                        </select>
+                        
+                        <select id="availabilityFilter" onchange="filterBooks()">
+                            <option value="">All Books</option>
+                            <option value="available">Available</option>
+                            <option value="checked-out">Checked Out</option>
+                        </select>
+                        
+                        <select id="sortBy" onchange="filterBooks()">
+                            <option value="title">Sort by Title</option>
+                            <option value="author">Sort by Author</option>
+                            <option value="rating">Sort by Rating</option>
+                            <option value="year">Sort by Year</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Books grid display -->
+                <div class="books-grid" id="booksGrid">
+                    <!-- Books will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            User Dashboard Section: Personal area for logged-in users to manage their account.
+            Shows checked out books, wishlist, reading history, and account settings.
+        -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>My Dashboard</h1>
+                    <p>Manage your books, wishlist, and account settings</p>
+                </div>
+                
+                <!-- Dashboard tabs -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="showDashboardTab('checked-out')">Checked Out</button>
+                    <button class="tab-btn" onclick="showDashboardTab('history')">History</button>
+                    <button class="tab-btn" onclick="showDashboardTab('settings')">Settings</button>
+                </div>
+                
+                <!-- Checked out books tab -->
+                <div id="checked-out-tab" class="tab-content active">
+                    <div class="dashboard-grid" id="checkedOutBooks">
+                        <!-- Checked out books will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Reading history tab -->
+                <div id="history-tab" class="tab-content">
+                    <div class="history-list" id="readingHistory">
+                        <!-- Reading history will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Account settings tab -->
+                <div id="settings-tab" class="tab-content">
+                    <div class="settings-form">
+                        <h3>Account Settings</h3>
+                        <form onsubmit="updateProfile(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profileName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profilePhone">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Wishlist Section: Users can save books they want to read later.
+            Provides easy access to add books to checkout queue.
+        -->
+        <section id="wishlist" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>My Wishlist</h1>
+                    <p>Books you want to read later</p>
+                </div>
+                
+                <div class="books-grid" id="wishlistGrid">
+                    <!-- Wishlist books will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Admin Panel Section: Administrative interface for managing the library system.
+            Only accessible to users with admin privileges (admin@bookhaven.com).
+        -->
+        <section id="admin" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Admin Panel</h1>
+                    <p>Manage books, users, and system settings</p>
+                </div>
+                
+                <!-- Admin navigation tabs -->
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showAdminTab('books')">Manage Books</button>
+                    <button class="tab-btn" onclick="showAdminTab('users')">Manage Users</button>
+                    <button class="tab-btn" onclick="showAdminTab('checkouts')">Checkouts</button>
+                    <button class="tab-btn" onclick="showAdminTab('logs')">Activity Logs</button>
+                </div>
+                
+                <!-- Manage books tab -->
+                <div id="admin-books-tab" class="tab-content active">
+                    <div class="admin-header">
+                        <h3>Book Management</h3>
+                        <button class="btn btn-primary" onclick="showAddBookModal()">Add New Book</button>
+                    </div>
+                    <div class="admin-table">
+                        <table id="adminBooksTable">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Genre</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Admin books table will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Manage users tab -->
+                <div id="admin-users-tab" class="tab-content">
+                    <div class="admin-header">
+                        <h3>User Management</h3>
+                    </div>
+                    <div class="admin-table">
+                        <table id="adminUsersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Books Checked Out</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Admin users table will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Manage checkouts tab -->
+                <div id="admin-checkouts-tab" class="tab-content">
+                    <div class="admin-header">
+                        <h3>Checkout Management</h3>
+                    </div>
+                    <div class="admin-table">
+                        <table id="adminCheckoutsTable">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>User</th>
+                                    <th>Checkout Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Admin checkouts table will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Activity logs tab -->
+                <div id="admin-logs-tab" class="tab-content">
+                    <div class="admin-header">
+                        <h3>Activity Logs</h3>
+                    </div>
+                    <div class="logs-container" id="activityLogs">
+                        <!-- Activity logs will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>About BookHaven</h1>
+                    <p>Your digital gateway to knowledge and imagination</p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Mission</h3>
+                        <p>BookHaven is dedicated to making literature accessible to everyone. We believe that books have the power to transform lives, spark imagination, and build communities.</p>
+                        
+                        <h3>Features</h3>
+                        <ul>
+                            <li>Extensive digital catalog with thousands of books</li>
+                            <li>Easy online reservation and checkout system</li>
+                            <li>Personalized recommendations based on your reading history</li>
+                            <li>Community reviews and ratings</li>
+                            <li>Mobile-friendly responsive design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Contact Us</h1>
+                    <p>Get in touch with our team</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Address</h4>
+                                <p>123 Library Street<br>Book City, BC 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>(555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@bookhaven.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form" onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        Modal containers for various popup dialogs including login, register, book details, etc.
+        These modals provide focused interfaces for specific actions without leaving the current page.
+    -->
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to BookHaven</h2>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                    <small>Use admin@bookhaven.com for admin access</small>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+            <p class="modal-footer">
+                Don't have an account? 
+                <a href="#" onclick="closeModal('loginModal'); showRegisterModal();">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join BookHaven</h2>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone (Optional)</label>
+                    <input type="tel" id="registerPhone">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Register</button>
+            </form>
+            <p class="modal-footer">
+                Already have an account? 
+                <a href="#" onclick="closeModal('registerModal'); showLoginModal();">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Book Details Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="bookModalTitle">Book Details</h2>
+                <button class="modal-close" onclick="closeModal('bookModal')">&times;</button>
+            </div>
+            <div class="book-details">
+                <div class="book-cover">
+                    <img id="bookModalCover" src="" alt="Book Cover">
+                </div>
+                <div class="book-info">
+                    <h3 id="bookModalTitleText"></h3>
+                    <p class="book-author">by <span id="bookModalAuthor"></span></p>
+                    <div class="book-rating">
+                        <div class="stars" id="bookModalRating"></div>
+                        <span id="bookModalRatingText"></span>
+                    </div>
+                    <p class="book-genre"><strong>Genre:</strong> <span id="bookModalGenre"></span></p>
+                    <p class="book-year"><strong>Published:</strong> <span id="bookModalYear"></span></p>
+                    <p class="book-status"><strong>Status:</strong> <span id="bookModalStatus"></span></p>
+                    <p class="book-description" id="bookModalDescription"></p>
+                    
+                    <div class="book-actions">
+                        <button id="checkoutBtn" class="btn btn-primary" onclick="checkoutBook()">Checkout Book</button>
+                        <button id="wishlistBtn" class="btn btn-outline" onclick="toggleWishlist()">Add to Wishlist</button>
+                        <button class="btn btn-secondary" onclick="shareBook()">Share</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reviews section -->
+            <div class="reviews-section">
+                <h4>Reviews</h4>
+                <div class="add-review">
+                    <h5>Add Your Review</h5>
+                    <div class="rating-input">
+                        <span>Rating:</span>
+                        <div class="star-rating" id="reviewStars">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <textarea id="reviewText" placeholder="Write your review..."></textarea>
+                    <button class="btn btn-primary" onclick="addReview()">Submit Review</button>
+                </div>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Book Modal (Admin) -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Book</h2>
+                <button class="modal-close" onclick="closeModal('addBookModal')">&times;</button>
+            </div>
+            <form onsubmit="addBook(event)">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="newBookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="newBookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label>Genre</label>
+                    <select id="newBookGenre" required>
+                        <option value="">Select Genre</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Biography">Biography</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Publication Year</label>
+                    <input type="number" id="newBookYear" min="1000" max="2024" required>
+                </div>
+                <div class="form-group">
+                    <label>Cover Image URL</label>
+                    <input type="url" id="newBookCover" placeholder="https://example.com/cover.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="newBookDescription" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Add Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notification container -->
+    <div id="toast" class="toast"></div>
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
